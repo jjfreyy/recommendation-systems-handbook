@@ -34,7 +34,9 @@ Repositori ini berisi kumpulan implementasi algoritma **Sistem Rekomendasi** yan
 5. **[Implicit Feedback Recommendation](src/05-implicit_feedback_recommendation.ipynb)**: _Weighted Alternating Least Squares (ALS)_ & _Bayesian Personalized Ranking (BPR)_ menggunakan _Pure NumPy_.
 6. **[Advanced Factorization Models](src/06-advanced_factorization_models.ipynb)**: _Factorization Machines (FM)_ & _Field-aware Factorization Machines (FFM)_ menggunakan _Pure NumPy_.
 7. **[Deep Learning-Based Recommendation](src/07-deep_learning_based_recommendation.ipynb)**: _Neural Collaborative Filtering (NCF)_ dengan arsitektur _Neural Matrix Factorization (NeuMF)_ & _Deep Factorization Machine (DeepFM)_.
-8. **[Sequential-Based Recommendation](src/08-sequential_based_recommendation.ipynb)**: _Self-Attentive Sequential Recommendation (SASRec)_ dengan mekanisme _Causal Self-Attention_ untuk memprediksi item berikutnya berdasarkan urutan interaksi pengguna.
+8. **[Sequential-Based Recommendation](src/08-sequential_based_recommendation.ipynb)**: _Self-Attentive Sequential Recommendation (SASRec)_ dengan mekanisme _Causal Self-Attention_ & _BERT4Rec_ dengan mekanisme _Bidirectional Multi-Head Self-Attention_ dan pendekatan _Cloze Task_ untuk memprediksi item berikutnya berdasarkan urutan interaksi pengguna.
+
+---
 
 ---
 
