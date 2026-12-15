@@ -1,5 +1,7 @@
 .env*
 .DS_STORE
+*.py
+*.txt
 
 .ipynb_checkpoints
 .pytest_cache
@@ -8,3 +10,4 @@ __pycache__
 res
 
 !.env*example
+!r.txt

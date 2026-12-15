@@ -17,7 +17,8 @@ Repositori ini berisi kumpulan implementasi algoritma **Sistem Rekomendasi** yan
 │   ├── <a href="src/05-implicit_feedback_recommendation.ipynb">05-implicit_feedback_recommendation.ipynb</a>
 │   ├── <a href="src/06-advanced_factorization_models.ipynb">06-advanced_factorization_models.ipynb</a>
 │   ├── <a href="src/07-deep_learning_based_recommendation.ipynb">07-deep_learning_based_recommendation.ipynb</a>
-│   └── <a href="src/08-sequential_based_recommendation.ipynb">08-sequential_based_recommendation.ipynb</a>
+│   ├── <a href="src/08-sequential_based_recommendation.ipynb">08-sequential_based_recommendation.ipynb</a>
+│   └── <a href="src/09-session_based_recommendation">09-session_based_recommendation</a>
 ├── <a href=".gitignore">.gitignore</a>
 ├── <a href="r.txt">r.txt</a> # Daftar dependensi Python
 └── <a href="README.md">README.md</a>
@@ -35,6 +36,7 @@ Repositori ini berisi kumpulan implementasi algoritma **Sistem Rekomendasi** yan
 6. **[Advanced Factorization Models](src/06-advanced_factorization_models.ipynb)**: _Factorization Machines (FM)_ & _Field-aware Factorization Machines (FFM)_ menggunakan _Pure NumPy_.
 7. **[Deep Learning-Based Recommendation](src/07-deep_learning_based_recommendation.ipynb)**: _Neural Collaborative Filtering (NCF)_ dengan arsitektur _Neural Matrix Factorization (NeuMF)_ & _Deep Factorization Machine (DeepFM)_.
 8. **[Sequential-Based Recommendation](src/08-sequential_based_recommendation.ipynb)**: _Self-Attentive Sequential Recommendation (SASRec)_ dengan mekanisme _Causal Self-Attention_ & _BERT4Rec_ dengan mekanisme _Bidirectional Multi-Head Self-Attention_ dan pendekatan _Cloze Task_ untuk memprediksi item berikutnya berdasarkan urutan interaksi pengguna.
+9. **[Session-Based Recommendation](src/09-session_based_recommendation.ipynb)**: _Gated Recurrent Unit for Recommendation (GRU4Rec)_ dengan mekanisme _Reset Gate_ dan _Update Gate_, serta pendekatan _Session-Parallel Mini-Batches_, _In-Batch Negative Sampling_, dan _Bayesian Personalized Ranking (BPR)_ untuk memprediksi item berikutnya berdasarkan urutan interaksi dalam suatu sesi.
 
 ---
 
