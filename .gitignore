@@ -10,4 +10,5 @@ __pycache__
 res
 
 !.env*example
+!utils.py
 !r.txt
