@@ -6,11 +6,12 @@ Pada sistem rekomendasi modern, sinyal umpan balik implisit seperti _clicks_, _v
 
 - **Neural Collaborative Filtering (NCF)** dengan arsitektur **Neural Matrix Factorization (NeuMF)** menggabungkan _Generalized Matrix Factorization_ (GMF) dan _Multi-Layer Perceptron_ (MLP) untuk memodelkan interaksi pengguna–item.
 
-  - [Dokumentasi](neumf.md)
+  - [Dokumentasi](neumf_doc.ipynb)
   - [Implementasi](neumf.ipynb)
+
 - **Deep Factorization Machine (DeepFM)** menggabungkan _Factorization Machine_ (FM) untuk menangkap kontribusi individual dan interaksi pasangan fitur dengan _Deep Neural Network_ (DNN) untuk mempelajari hubungan nonlinier dari embedding yang sama.
 
-  - [Dokumentasi](deepfm.md)
+  - [Dokumentasi](deepfm_doc.ipynb)
   - [Implementasi](deepfm.ipynb)
 
 Kedua model diimplementasikan menggunakan PyTorch dan dilatih pada MovieLens untuk memprediksi preferensi biner yang dibentuk dari rating pengguna.
