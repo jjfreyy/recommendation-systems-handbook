@@ -9,4 +9,9 @@ Pada sistem rekomendasi modern, urutan interaksi pengguna seperti _clicks_, _vie
   - [Dokumentasi](gru4rec_doc.ipynb)
   - [Implementasi](gru4rec.ipynb)
 
-Model ini diimplementasikan menggunakan PyTorch dan dilatih pada dataset MovieLens untuk memprediksi item berikutnya berdasarkan urutan kronologis interaksi pengguna. Pada implementasi ini, setiap riwayat interaksi pengguna diperlakukan sebagai satu sesi. GRU4Rec menggunakan representasi _Hidden State_ pada langkah waktu terakhir untuk menghitung skor prediksi terhadap seluruh kandidat item dan menghasilkan rekomendasi item berikutnya.
+- **Session-Based Recommendation with Graph Neural Networks (SR-GNN)** merepresentasikan setiap sesi sebagai graf berarah, dengan item sebagai node dan transisi antaritem sebagai edge. Model ini menggunakan _Gated Graph Neural Network_ (GGNN) untuk mempelajari dependensi antaritem melalui agregasi informasi dari node tetangga. Mekanisme _Attention_ digunakan untuk membentuk _Global Session Representation_, yang kemudian digabungkan dengan _Local Session Representation_ untuk menghasilkan _Hybrid Session Representation_. Selama pelatihan, model menggunakan _Cross-Entropy Loss_ untuk mengoptimalkan prediksi item berikutnya.
+
+  - [Dokumentasi](srgnn_doc.ipynb)
+  - [Implementasi](srgnn.ipynb)
+
+Kedua model diimplementasikan menggunakan PyTorch dan dilatih pada dataset MovieLens untuk memprediksi item berikutnya berdasarkan urutan kronologis interaksi pengguna. Pada implementasi ini, setiap riwayat interaksi pengguna diperlakukan sebagai satu sesi. GRU4Rec menggunakan representasi _Hidden State_ pada langkah waktu terakhir, sedangkan SR-GNN menggunakan _Hybrid Session Representation_ untuk menghitung skor prediksi terhadap seluruh kandidat item dan menghasilkan rekomendasi item berikutnya.

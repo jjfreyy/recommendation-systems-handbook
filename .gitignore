@@ -1,6 +1,5 @@
 .env*
 .DS_STORE
-*.py
 *.txt
 
 .ipynb_checkpoints
@@ -10,5 +9,4 @@ __pycache__
 res
 
 !.env*example
-!utils.py
 !r.txt

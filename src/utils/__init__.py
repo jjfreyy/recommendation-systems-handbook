@@ -7,6 +7,7 @@ from zipfile import ZipFile
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+import torch
 
 sns.set_theme(style='whitegrid')
 
@@ -177,6 +178,49 @@ def plotConfusionMatrix(
   plt.show()
 # plotConfusionMatrix
 
+def plotRankingMetrics(
+  Ks: list[int],
+  recalls: list[float],
+  mrrs: list[float],
+  modelName: str,
+):
+  fig, axes = plt.subplots(2, 1, figsize=(12, 10))
+
+  for ax, values, label, color in(
+    (axes[0], recalls, 'Recall@K', 'royalblue'),
+    (axes[1], mrrs, 'MRR@K', 'seagreen'),
+  ):
+    sns.lineplot(
+      x=Ks,
+      y=values,
+      marker='o',
+      markersize=10,
+      color=color,
+      ax=ax,
+    )
+    
+    for x, y in zip(Ks, values):
+      ax.annotate(
+        f'{y:.6f}',
+        (x, y),
+        textcoords='offset points',
+        xytext=(0, 10),
+        ha='center',
+        fontsize=13,
+      )
+      
+    ax.set_title(label, fontsize=20)
+    ax.set_xlabel('K', fontsize=16)
+    ax.set_ylabel('Metric Score', fontsize=16)
+    ax.set_xticks(Ks)
+    ax.margins(x=0.1, y=0.25)
+    ax.ticklabel_format(axis='y', style='plain', useOffset=False)
+
+  fig.suptitle(f'{modelName} Evaluation Metrics', fontsize=24)
+  plt.tight_layout()
+  plt.show()
+# plotRankingMetrics
+
 def plotTopKRecommendations(
   itemIds: list[int],
   scores: list[float],
@@ -229,3 +273,28 @@ def plotTopKRecommendations(
   plt.tight_layout()
   plt.show()
 # plotTopKRecommendations
+
+def selectTopK(
+  scores: torch.Tensor, 
+  topk=3,
+  excludedItems: torch.Tensor|None = None,
+):
+  excludedSeen = excludedItems is not None
+  
+  if excludedSeen:
+    scores = scores.clone()
+    scores[excludedItems] = -torch.inf
+      
+  recommendation = torch.topk(scores, topk)
+  itemIndices = recommendation.indices
+  itemScores = recommendation.values
+    
+  if excludedSeen:
+    recommendationMask = recommendation.values != -torch.inf
+    itemIndices = recommendation.indices[recommendationMask]
+    itemScores = recommendation.values[recommendationMask]
+  # if
+    
+  return itemIndices, itemScores
+# selectTopK
+  

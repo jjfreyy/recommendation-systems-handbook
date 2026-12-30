@@ -39,14 +39,16 @@ Repositori ini berisi kumpulan implementasi algoritma **Sistem Rekomendasi** yan
 │   ├── <a href="src/09-session_based_recommendation/">09-session_based_recommendation/</a>
 │   │   ├── <a href="src/09-session_based_recommendation/gru4rec.ipynb">gru4rec.ipynb</a>
 │   │   ├── <a href="src/09-session_based_recommendation/gru4rec_doc.ipynb">gru4rec_doc.ipynb</a>
+│   │   ├── <a href="src/09-session_based_recommendation/srgnn.ipynb">srgnn.ipynb</a>
+│   │   ├── <a href="src/09-session_based_recommendation/srgnn_doc.ipynb">srgnn_doc.ipynb</a>
 │   │   └── <a href="src/09-session_based_recommendation/README.md">README.md</a>
-│   └── <a href="src/utils.py">utils.py</a> # Modul utilitas bersama untuk notebook 07, 08, dan 09
+│   └── <a href="src/utils/">utils/</a> # Modul utilitas bersama untuk notebook 07, 08, dan 09
+│       ├── <a href="src/utils/__init__.py">__init__.py</a>
+│       └── <a href="src/utils/ranking_metrics.py">ranking_metrics.py</a> # Modul evaluasi metrik ranking
 ├── <a href=".gitignore">.gitignore</a>
 ├── <a href="r.txt">r.txt</a> # Daftar dependensi Python
 └── <a href="README.md">README.md</a>
 </pre>
-
-Modul [`utils.py`](src/utils.py) menyediakan fungsi bersama untuk mengunduh dan memuat dataset MovieLens 100K, memvisualisasikan _training loss_ dan _validation loss_, menampilkan _confusion matrix_, serta memvisualisasikan rekomendasi _top-K_. Modul ini digunakan oleh notebook dalam direktori 07, 08, dan 09 sesuai kebutuhan masing-masing model.
 
 ---
 
@@ -59,8 +61,8 @@ Modul [`utils.py`](src/utils.py) menyediakan fungsi bersama untuk mengunduh dan 
 5. **[Implicit Feedback Recommendation](src/05-implicit_feedback_recommendation/)**: _Weighted Alternating Least Squares (ALS)_ & _Bayesian Personalized Ranking (BPR)_ menggunakan _Pure NumPy_.
 6. **[Advanced Factorization Models](src/06-advanced_factorization_models/)**: _Factorization Machines (FM)_ & _Field-aware Factorization Machines (FFM)_ menggunakan _Pure NumPy_.
 7. **[Deep Learning-Based Recommendation](src/07-deep_learning_based_recommendation/)**: _Neural Collaborative Filtering (NCF)_ dengan arsitektur _Neural Matrix Factorization (NeuMF)_ & _Deep Factorization Machine (DeepFM)_.
-8. **[Sequential-Based Recommendation](src/08-sequential_based_recommendation/)**: _Self-Attentive Sequential Recommendation (SASRec)_ dengan mekanisme _Causal Self-Attention_ & _BERT4Rec_ dengan mekanisme _Bidirectiognal Multi-Head Self-Attention_ dan pendekatan _Cloze Task_ untuk memprediksi item berikutnya berdasarkan urutan interaksi pengguna.
-9. **[Session-Based Recommendation](src/09-session_based_recommendation/)**: _Gated Recurrent Unit for Recommendation (GRU4Rec)_ dengan mekanisme _Reset Gate_ dan _Update Gate_, serta pendekatan _Session-Parallel Mini-Batches_, _In-Batch Negative Sampling_, dan _Bayesian Personalized Ranking (BPR)_ untuk memprediksi item berikutnya berdasarkan urutan interaksi dalam suatu sesi.
+8. **[Sequential-Based Recommendation](src/08-sequential_based_recommendation/)**: _Self-Attentive Sequential Recommendation (SASRec)_ dengan mekanisme _Causal Self-Attention_ & _BERT4Rec_ dengan mekanisme _Bidirectional Multi-Head Self-Attention_ dan pendekatan _Cloze Task_ untuk memprediksi item berikutnya berdasarkan urutan interaksi pengguna.
+9. **[Session-Based Recommendation](src/09-session_based_recommendation/)**: _Gated Recurrent Unit for Recommendation (GRU4Rec)_ dengan mekanisme _Reset Gate_ dan _Update Gate_, serta pendekatan _Session-Parallel Mini-Batches_, _In-Batch Negative Sampling_, dan _Bayesian Personalized Ranking (BPR)_ & _Session-Based Recommendation with Graph Neural Networks (SR-GNN)_ dengan pendekatan _Directed Session Graph_, _Gated Graph Neural Network (GGNN)_, dan mekanisme _Attention_ untuk membentuk _Hybrid Session Representation_ dalam memprediksi item berikutnya berdasarkan urutan interaksi dalam suatu sesi.
 
 ---
 
